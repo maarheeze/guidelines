@@ -86,7 +86,6 @@ no full stop, body, trailer or bullets. The whole change MUST get one message.
   artisan.
 - A destructive command MUST NOT run without explicit permission, asked for
   after saying what it does.
-- You MUST NOT create or update a memory file.
 
 ## Repeated failure
 
