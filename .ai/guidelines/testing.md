@@ -84,8 +84,12 @@ When you are about to give a test a value:
 
 When you are about to resolve something or fix the time in a test:
 
-- A feature test MUST use `$this->app`, never `app()`. Why: it is typed, and it
-  says which container is meant.
+- A feature test MUST resolve through the test case's application, never
+  `app()`. Why: it is typed, and it says which container is meant.
+- In a package, the application MUST be read through a base test case method
+  that asserts it is set, such as `application()`, never through `$this->app`.
+  Why: Testbench types `$app` as nullable, so every read of it has to prove it
+  is set.
 - A unit test MUST NOT resolve anything. A unit test that needs the container
   MUST be a feature test.
 - A unit test MUST NOT use `fake()`. Why: it does not look like resolving, but it
