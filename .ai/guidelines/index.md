@@ -53,3 +53,9 @@ When you are about to write a rule:
   MUST hold without it.
 - A line that cannot fail observably MUST be deleted rather than kept as
   encouragement. Why: it dilutes the ones that can.
+- It MUST NOT justify what you just did. Why: a rule added minutes after the
+  choice it defends is self-defence.
+- Settled reasoning MUST go next to the thing it constrains, with the rejected
+  alternative, never into a decision log indexed by date.
+- It MUST be proposed and approved like code, never written alongside an
+  approved change because it seemed to follow.

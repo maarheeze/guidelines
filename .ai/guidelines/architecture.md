@@ -10,6 +10,13 @@ classes.
   description does not already cover it, the method MUST go elsewhere and be
   called from here. Why: the pull is always that the caller already has the data
   at hand; giving in is how a service becomes a junk drawer.
+- When a line is not the responsibility of the class it is in, such as a
+  controller building a query: it MUST go to the class its subject names, never
+  to one that resembles it elsewhere. A query on X goes into X's builder, a rule
+  over loaded Xs into X's collection, a fact about one X into the model X. You
+  MUST open that class first and reuse what is there.
+- A new class MUST NOT be created until the subject's own classes were opened
+  and none of them is the concept.
 - When describing a class needs an "and": it MUST be split into two. Many small
   classes SHOULD be preferred over few capable ones.
 - When you are about to write a rule, such as a constant, a lookup table, a
