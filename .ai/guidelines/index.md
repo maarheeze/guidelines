@@ -1,7 +1,7 @@
 # Guidelines index
 
-When you are about to edit a file: you MUST first open every file whose globs
-match its path.
+Every file named below is a Claude Code rule: it is loaded as soon as a file
+matching its globs is read or edited.
 
 | Globs | File |
 |---|---|

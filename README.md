@@ -40,21 +40,26 @@ the top layer:
 bash "$base/hooks/session-start.sh" "Acme" "/path/to/acme/.ai/guidelines"
 ```
 
-## Two delivery paths
+## How the guidelines reach an agent
 
-Guidelines reach an agent in one of two ways, and which one a file uses is decided by
-where it lives.
+Nothing depends on the agent deciding to open a file: that decision is made mid-task,
+and it is the one that gets skipped.
 
-**`.ai/guidelines/always/` is inlined.** Everything in this directory is placed in the
-agent's always-on context, before it has read a line of the task. It is for rules that
-must hold whether or not the agent opened anything — how to work with the user, what it
-may not do on your machine. Keep it ruthlessly small — everything here is paid for on
-every task, whether or not it turns out to be relevant.
+**`.ai/guidelines/always/` and the index are printed into the session.** They reach the
+agent before it has read a line of the task. `always/` is for rules that hold whatever
+the project contains — how to work with the user, what the agent may not do on your
+machine. Keep it ruthlessly small: Claude Code cuts a hook's output at 10,000
+characters, and `always/` and the index of every layer share that.
 
-**Everything else is pulled through the index.** `.ai/guidelines/index.md` maps file
-globs to guideline files. An agent opens the index, then opens only the files whose globs
-match the path it is about to edit. A file that matches nothing in your project costs
-that project nothing.
+**Every file the index names becomes a Claude Code rule.** `.ai/guidelines/index.md` maps
+file globs to guideline files. At every session start the hook copies each file it names
+into the project's `.claude/rules/guidelines/<layer>/`, with the globs of every row that
+names it as its `paths`. Claude Code loads the file as soon as the agent reads or edits a
+matching file. A file that matches nothing in your project costs that project nothing.
+
+The folder is rebuilt at every session start and kept out of git through
+`.git/info/exclude`. It is written by the hook, so a fresh checkout gets its rules from
+its second session on; the first session says so.
 
 ## Writing a guideline file
 
@@ -63,6 +68,9 @@ Add the file to the table in `index.md`, with the globs it applies to:
 ```markdown
 | `**/*.php` | `php.md` |
 ```
+
+The globs use Claude Code's rule syntax; a trailing `/**` is copied as `/**/*`, the
+form Claude Code matches.
 
 Write each rule in the format described in `index.md` › Writing a rule.
 
