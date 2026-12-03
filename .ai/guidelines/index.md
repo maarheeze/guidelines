@@ -19,6 +19,10 @@ matching its globs is read or edited.
 - When a line here contradicts a Laravel Boost guideline or any other framework
   or package guideline, the line here MUST be followed. For example, Boost's
   TitleCase enum cases lose to `php.md`'s capitals with underscores.
+- When a line in a person's own instructions, such as their `~/.claude/CLAUDE.md`
+  or their local project settings, contradicts a guideline in any layer, the
+  person's own line MUST be followed. Why: the guidelines set the default, and
+  each person may deviate from it for themselves.
 
 ## A rule must be able to fail
 
