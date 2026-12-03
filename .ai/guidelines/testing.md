@@ -94,10 +94,12 @@ When you are about to resolve something or fix the time in a test:
   MUST be a feature test.
 - A unit test MUST NOT use `fake()`. Why: it does not look like resolving, but it
   calls `app()`, so it binds into whatever container the last feature test left.
-- The global clock MUST NOT be manipulated, such as with `freezeTime()`,
-  `travelTo()` or `Carbon::setTestNow()`. Why: they make every `now()` in the run
-  lie. A fixed clock MUST be bound into the container instead, so only the thing
-  under test sees it; see `architecture.md` › Dependencies.
+- When a test needs to fix the time: the code under test MUST be given the
+  moment it uses, such as a record's timestamp, instead of reading the clock,
+  and the time MUST NOT be set by any means, such as `travelTo()`,
+  `freezeTime()` or `setTestNow()` on any clock. Why: code that reads the clock
+  for a moment its input already holds is the defect, and setting the time
+  hides it.
 - When time is pinned only so two independent calculations agree, the test
   SHOULD assert the relationship instead: read the figure the subject offered and
   assert the recorded value is that one.
