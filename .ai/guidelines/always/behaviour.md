@@ -44,6 +44,17 @@ When you are about to argue for or against a design:
   its cost, cheapest first: configure, wrap, extend at its seam, replace.
   Proposing it is not permission to build it.
 
+## Carrying code over
+
+When you are about to carry an existing field, column or step into new code:
+
+- You MUST first name what it does in the new design. When it does nothing
+  there, you MUST present it to the user as a concept that no longer fits and
+  let them decide, instead of adapting it.
+
+Why: an adapted leftover looks like part of the design, so nobody asks why it is
+there.
+
 ## Files for the user
 
 You MUST NOT hand the user a file to read, review or rule on: a decision is one
