@@ -45,11 +45,15 @@ bash "$base/hooks/session-start.sh" "Acme" "/path/to/acme/.ai/guidelines"
 Nothing depends on the agent deciding to open a file: that decision is made mid-task,
 and it is the one that gets skipped.
 
-**`.ai/guidelines/always/` and the index are printed into the session.** They reach the
-agent before it has read a line of the task. `always/` is for rules that hold whatever
-the project contains — how to work with the user, what the agent may not do on your
-machine. Keep it ruthlessly small: Claude Code cuts a hook's output at 10,000
-characters, and `always/` and the index of every layer share that.
+**`.ai/guidelines/always/` becomes a Claude Code rule without globs.** The hook copies
+its files into the project's `.claude/rules/guidelines/<layer>/always/`, and Claude Code
+loads them in full at session start, before the agent has read a line of the task.
+`always/` is for rules that hold whatever the project contains — how to work with the
+user, what the agent may not do on your machine.
+
+**The index is printed into the session.** Keep it small: Claude Code cuts a hook's
+output at 10,000 characters to a short preview, and the index of every layer shares
+that.
 
 **Every file the index names becomes a Claude Code rule.** `.ai/guidelines/index.md` maps
 file globs to guideline files. At every session start the hook copies each file it names
@@ -58,8 +62,9 @@ names it as its `paths`. Claude Code loads the file as soon as the agent reads o
 matching file. A file that matches nothing in your project costs that project nothing.
 
 The folder is rebuilt at every session start and kept out of git through
-`.git/info/exclude`. It is written by the hook, so a fresh checkout gets its rules from
-its second session on; the first session says so.
+`.git/info/exclude`. It is written by the hook after Claude Code has read it, so a
+session loads the rules the previous session wrote: a fresh checkout gets its rules from
+its second session on, and the first session says so.
 
 ## Writing a guideline file
 

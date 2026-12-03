@@ -6,11 +6,13 @@
 # 2. every layer passed as a name and a directory, each one on top of the last:
 #    session-start.sh volbyte /path/to/.ai/guidelines
 #
-# Of every layer, the files in always/ and the index are printed into the session.
-# Every file the index names is copied into the project's .claude/rules/guidelines/,
-# with the index's globs as its paths, so Claude Code loads it as soon as a matching
-# file is read or edited. Run from the project's directory by the session-start hook
-# that projects commit in .claude/settings.json.
+# Of every layer, only the index is printed into the session. The files in always/
+# are copied into the project's .claude/rules/guidelines/<layer>/always/ without
+# paths, so Claude Code loads them in full at session start. Every file the index
+# names is copied into .claude/rules/guidelines/<layer>/, with the index's globs as
+# its paths, so Claude Code loads it as soon as a matching file is read or edited.
+# Run from the project's directory by the session-start hook that projects commit
+# in .claude/settings.json.
 
 set -u
 
@@ -79,16 +81,25 @@ write_rules() {
     done
 }
 
-print_layer() {
-    local name="$1"
-    local layer="$2"
+write_always_rules() {
+    local layer="$1"
+    local target="$2"
     local file
+
+    mkdir -p "${target}"
 
     for file in "${layer}"/always/*.md; do
         [ -f "${file}" ] || continue
-        cat "${file}"
-        printf '\n'
+        cp "${file}" "${target}/"
     done
+}
+
+print_layer() {
+    local name="$1"
+    local layer="$2"
+    local target="${rules_directory}/$(printf '%s' "${name}" | tr 'A-Z' 'a-z' | tr -c 'a-z0-9._-' '-')"
+
+    write_always_rules "${layer}" "${target}/always"
 
     [ -f "${layer}/index.md" ] || return
 
@@ -96,7 +107,7 @@ print_layer() {
     cat "${layer}/index.md"
     printf '\n'
 
-    write_rules "${layer}" "${rules_directory}/$(printf '%s' "${name}" | tr 'A-Z' 'a-z' | tr -c 'a-z0-9._-' '-')"
+    write_rules "${layer}" "${target}"
 }
 
 first_install=true
@@ -107,7 +118,9 @@ exclude_from_git
 printf '# Guidelines\n\n'
 printf 'Every file in the indexes below is a Claude Code rule in\n'
 printf '`.claude/rules/guidelines/`, loaded as soon as a file matching its globs is read\n'
-printf 'or edited. Each layer after the first is on top of the ones before it.\n\n'
+printf 'or edited. The files in each layer'"'"'s `always/` are rules without globs, loaded\n'
+printf 'in full at every session start. Each layer after the first is on top of the ones\n'
+printf 'before it.\n\n'
 
 if [ "${first_install}" = true ]; then
     printf 'The guideline rules were installed in this session, so they may not load until\n'
