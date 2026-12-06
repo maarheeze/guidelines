@@ -5,6 +5,7 @@ matching its globs is read or edited.
 
 | Globs | File |
 |---|---|
+| `**/*.php`, `**/*.js`, `**/*.ts`, `**/*.css` | `code.md` |
 | `**/*.php` | `architecture.md`, `php.md`, `laravel.md` |
 | `**/Aggregates/**`, `**/Projectors/**`, `**/Events/**` | `event-sourcing.md` |
 | `**/Filament/**` | `filament.md` |
