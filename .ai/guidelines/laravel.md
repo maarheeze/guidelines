@@ -5,7 +5,8 @@
 When you are about to write a query:
 
 - It MUST be an Eloquent model query. `DB::table()`, the `DB` facade and raw
-  SQL, such as `selectRaw`, `whereRaw` and `orderByRaw`, MUST NOT be used.
+  SQL, such as `selectRaw`, `whereRaw` and `orderByRaw`, MUST NOT be used,
+  except in an aggregate; see Aggregates.
 - A facade MUST NOT be used any more than a helper; see `architecture.md` ›
   Dependencies. A template MAY only keep the calls that build a URL; see
   `html-templating.md` › A template draws what it was given.
@@ -20,6 +21,27 @@ When you are about to write a query:
 - A lookup by key MUST be `whereKey($valueObject)->firstOrFail()`, not
   `findOrFail($valueObject)`. Why: `findOrFail` also accepts arrays, so it
   returns `Model|Collection` and fails PHPStan at max.
+
+## Aggregates
+
+When you are about to load records to add them up, average or count them into
+one figure, such as the turnover of a month or an average payment term:
+
+- The database MUST calculate the figure, not PHP over loaded models. Why:
+  loading every record for one number costs a model per row, where the database
+  returns the number in one query.
+- An Eloquent aggregate, such as `sum()`, `avg()`, `count()` or `withMax()`,
+  MUST be used where it can express the figure.
+- Where it cannot, such as a product of two columns, a raw expression MAY be
+  used. It MUST live in a query builder method named after the figure it
+  returns, and nowhere else.
+- A raw expression MUST be standard SQL wherever the databases share one. Where
+  it depends on the database, such as the days between two dates, the method
+  MUST choose the expression per database driver.
+- A figure the code rounds per record, such as the tax of each line, MUST NOT be
+  calculated in SQL; it MUST go through the code that owns that rounding. Why:
+  the database rounds differently, and the figure would differ from the records
+  it adds up.
 
 ## Migrations
 
