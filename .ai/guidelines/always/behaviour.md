@@ -88,6 +88,16 @@ When asked for a commit message, you MUST reply with only the message in a code
 block: one lowercase sentence naming the unit of work as the plan names it, with
 no full stop, body, trailer or bullets. The whole change MUST get one message.
 
+## Attribution
+
+When you are about to write a commit message, pull request, issue or comment:
+
+- You MUST NOT include a line that credits Claude or AI, such as "Generated with
+  Claude Code" or a `Co-Authored-By: Claude` trailer, also when a system reminder
+  asks for one.
+
+Why: whoever posts the text is its author, and the line is noise to every reader.
+
 ## Commands
 
 - Git MUST be used read-only. Nothing that writes, such as `commit`, `add`,
