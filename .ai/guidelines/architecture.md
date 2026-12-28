@@ -25,6 +25,11 @@ classes.
   later refactor.
 - A rule MUST live in one named class and be referenced from everywhere else. A
   second copy is a bug, also when both copies are currently correct.
+- When you are about to share code between two classes because it looks the same:
+  it MUST be the same rule, not lines that happen to match. When one could change
+  without the other, each class MUST keep its own, such as two forms that each
+  fill in their own fields. Why: sharing ties together things that have nothing
+  to do with each other, and a change for one then breaks the other.
 - When a second class needs a private const: the const MUST move to a class that
   owns that one rule, instead of widening its visibility. A ten-line constant
   holder is the right size.
